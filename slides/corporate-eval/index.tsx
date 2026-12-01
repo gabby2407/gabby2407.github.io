@@ -5,7 +5,7 @@ import bgWhite from '../../backgrounds/page white.svg';
 import bgCover from '../../backgrounds/face.svg';
 import bgClosing from '../../backgrounds/last page 1.svg';
 import montserrat from './assets/montserrat-variable.ttf';
-import qrTelegram from './assets/qr-telegram.svg';
+import qrTelegram from './assets/qr-telegram-reference.png';
 import qrThanks from './assets/qr-thanks.svg';
 
 // Register the local font once, including after hot reloads.
@@ -82,7 +82,7 @@ const styles = `
 .eval-page.closing .closing-speaker strong { font-weight: 700; }
 .eval-page.closing .qr-link { position: absolute; display: block; color: white; text-decoration: none; }
 .eval-page.closing .qr-link img { display: block; width: 100%; height: 100%; }
-.eval-page.closing .telegram-qr { left: 64px; top: 552px; width: 380px; height: 380px; }
+.eval-page.closing .telegram-qr { left: 64px; top: 532px; width: 380px; height: 442.343px; }
 .eval-page.closing .thanks-qr { left: 1340px; top: 64px; width: 480px; height: 480px; }
 .eval-page.closing .telegram-label { position: absolute; left: 492px; top: 700px; font-size: 48px; line-height: 1.45; }
 .eval-page.closing .thanks-label { position: absolute; left: 1260px; top: 576px; width: 640px; text-align: center; font-size: 48px; font-weight: 700; }
