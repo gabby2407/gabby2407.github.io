@@ -1,0 +1,21 @@
+{
+  "name": "2026-tl-eval",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Корпоративный эвал: зачем он нужен",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "shower serve --port 8080",
+    "dev": "shower serve --port 8080",
+    "serve": "shower serve --port 8080",
+    "bundle": "shower bundle --output dist",
+    "archive": "shower archive"
+  },
+  "files": ["index.html", "styles.css"],
+  "dependencies": {
+    "@shower/core": "latest",
+    "@shower/ribbon": "latest"
+  },
+  "devDependencies": { "@shower/cli": "latest" }
+}
