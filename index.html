@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scam With Your Friends Workshop Upload Repair Helper - Windows Upload Troubleshooting Utility</title>
+<meta name="description" content="Windows utility for Scam With Your Friends Workshop upload troubleshooting, stuck upload diagnostics, content validation workflows, queue notes, and local Workshop profile backup.">
+<meta name="keywords" content="2026, content-validation, diagnostics, gaming, mods, pc, profiles, scam-with-your-friends, steam-workshop, troubleshooting, upload, upload-stuck, utility, windows, workshop">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6d28d9">
+<link rel="canonical" href="https://github.com/gabby2407/scam-with-your-friends-workshop-upload-repair-helper/releases">
+<meta property="og:title" content="Scam With Your Friends Workshop Upload Repair Helper">
+<meta property="og:description" content="Windows utility for Workshop upload troubleshooting, stuck upload diagnostics, content validation workflows, queue notes, and local Workshop profile backup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/gabby2407/scam-with-your-friends-workshop-upload-repair-helper/releases">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Scam With Your Friends Workshop Upload Repair Helper">
+<meta name="twitter:description" content="Windows utility for Workshop upload troubleshooting, stuck upload diagnostics, content validation workflows, queue notes, and local Workshop profile backup.">
+<style>
+  :root {
+    --ink: #172033;
+    --muted: #536174;
+    --line: #e2e8f0;
+    --panel: #f8fafc;
+    --white: #ffffff;
+    --violet: #6d28d9;
+    --orange: #f97316;
+    --shadow: 0 18px 45px rgba(15, 23, 42, 0.10);
+    --soft-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: #eef2f8;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  .page {
+    width: min(1040px, calc(100% - 32px));
+    margin: 32px auto;
+    padding: 34px;
+    background: var(--white);
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+  }
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+  }
+  h2 {
+    margin: 2.4rem 0 1rem;
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.12rem;
+  }
+  p {
+    margin: 0 0 1rem;
+    color: var(--muted);
+  }
+  a {
+    color: var(--violet);
+    font-weight: 650;
+  }
+  .lead {
+    max-width: 820px;
+    font-size: 1.12rem;
+    color: #334155;
+  }
+  .download-banner {
+    margin: 28px 0 38px;
+    padding: 22px;
+    background: linear-gradient(135deg, #6d28d9 0%, #9333ea 45%, #f97316 100%);
+    border-radius: 20px;
+    box-shadow: 0 16px 34px rgba(109, 40, 217, 0.25);
+    text-align: center;
+  }
+  .download-button {
+    display: inline-block;
+    padding: 16px 24px;
+    background: #ffffff;
+    color: #4c1d95;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.05rem;
+    box-shadow: 0 6px 0 rgba(76, 29, 149, 0.20);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .download-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 rgba(76, 29, 149, 0.20);
+  }
+  .card {
+    margin: 18px 0;
+    padding: 22px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--soft-shadow);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+  }
+  .feature {
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--soft-shadow);
+  }
+  .feature h3 {
+    margin-top: 0;
+  }
+  ul, ol {
+    margin: 0.4rem 0 1.2rem 1.35rem;
+    padding: 0;
+    color: var(--muted);
+  }
+  li {
+    margin: 0.5rem 0;
+  }
+  .step-list {
+    counter-reset: step;
+    list-style: none;
+    margin-left: 0;
+  }
+  .step-list li {
+    position: relative;
+    margin: 14px 0;
+    padding: 14px 16px 14px 54px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--soft-shadow);
+  }
+  .step-list li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--violet), var(--orange));
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    line-height: 26px;
+    text-align: center;
+  }
+  .inline-link-box {
+    margin: 20px 0;
+    padding: 20px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 16px;
+    box-shadow: var(--soft-shadow);
+  }
+  .inline-link-box a {
+    display: inline-block;
+    padding: 12px 18px;
+    background: linear-gradient(135deg, #f97316, #db2777);
+    color: #ffffff;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(219, 39, 119, 0.22);
+  }
+  .faq h3 {
+    margin-bottom: 0<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scam With Your Friends Workshop Upload Repair Helper - Windows Upload Troubleshooting Utility</title>
+<meta name="description" content="Windows utility for Scam With Your Friends Workshop upload troubleshooting, stuck upload diagnostics, content validation workflows, queue notes, and local Workshop profile backup.">
+<meta name="keywords" content="2026, content-validation, diagnostics, gaming, mods, pc, profiles, scam-with-your-friends, steam-workshop, troubleshooting, upload, upload-stuck, utility, windows, workshop">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6d28d9">
+<link rel="canonical" href="https://github.com/gabby2407/scam-with-your-friends-workshop-upload-repair-helper/releases">
+<meta property="og:title" content="Scam With Your Friends Workshop Upload Repair Helper">
+<meta property="og:description" content="Windows utility for Workshop upload troubleshooting, stuck upload diagnostics, content validation workflows, queue notes, and local Workshop profile backup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/gabby2407/scam-with-your-friends-workshop-upload-repair-helper/releases">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Scam With Your Friends Workshop Upload Repair Helper">
+<meta name="twitter:description" content="Windows utility for Workshop upload troubleshooting, stuck upload diagnostics, content validation workflows, queue notes, and local Workshop profile backup.">
+<style>
+  :root {
+    --ink: #172033;
+    --muted: #536174;
+    --line: #e2e8f0;
+    --panel: #f8fafc;
+    --white: #ffffff;
+    --violet: #6d28d9;
+    --orange: #f97316;
+    --shadow: 0 18px 45px rgba(15, 23, 42, 0.10);
+    --soft-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: #eef2f8;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  .page {
+    width: min(1040px, calc(100% - 32px));
+    margin: 32px auto;
+    padding: 34px;
+    background: var(--white);
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+  }
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+  }
+  h2 {
+    margin: 2.4rem 0 1rem;
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.12rem;
+    color: var(--ink);
+  }
+  p {
+    margin: 0 0 1rem;
+    color: var(--muted);
+  }
+  a {
+    color: var(--violet);
+    font-weight: 650;
+  }
+  .lead {
+    max-width: 820px;
+    font-size: 1.12rem;
+    color: #334155;
+  }
+  .download-banner {
+    margin: 28px 0 38px;
+    padding: 26px 22px;
+    background: linear-gradient(135deg, #6d28d9 0%, #9333ea 45%, #f97316 100%);
+    border-radius: 20px;
+    box-shadow: 0 16px 34px rgba(109, 40, 217, 0.25);
+    text-align: center;
+  }
+  .download-banner p {
+    margin: 0 0 16px;
+    color: #f5f3ff;
+    font-weight: 600;
+  }
+  .download-button {
+    display: inline-block;
+    padding: 16px 26px;
+    background: #ffffff;
+    color: #4c1d95;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.05rem;
+    box-shadow: 0 6px 0 rgba(76, 29, 149, 0.20);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .download-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 rgba(76, 29, 149, 0.20);
+  }
+  .card {
+    margin: 18px 0;
+    padding: 22px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--soft-shadow);
+  }
+  .card p:last-child,
+  .card ul:last-child,
+  .card ol:last-child {
+    margin-bottom: 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+  }
+  .feature {
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--soft-shadow);
+  }
+  .feature h3 {
+    margin-top: 0;
+  }
+  .feature p {
+    margin-bottom: 0;
+  }
+  ul, ol {
+    margin: 0.4rem 0 1.2rem 1.35rem;
+    padding: 0;
+    color: var(--muted);
+  }
+  li {
+    margin: 0.5rem 0;
+  }
+  .step-list {
+    counter-reset: step;
+    list-style: none;
+    margin-left: 0;
+  }
+  .step-list li {
+    position: relative;
+    margin: 14px 0;
+    padding: 14px 16px 14px 54px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--soft-shadow);
+  }
+  .step-list li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--violet), var(--orange));
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    line-height: 26px;
+    text-align: center;
+  }
+  .inline-link-box {
+    margin: 22px 0;
+    padding: 22px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 16px;
+    box-shadow: var(--soft-shadow);
+  }
+  .inline-link-box p {
+    margin-bottom: 14px;
+  }
+  .inline-link-box a {
+    display: inline-block;
+    padding: 13px 20px;
+    background: linear-gradient(135deg, #f97316, #db2777);
+    color: #ffffff;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(219, 39, 119, 0.22);
+  }
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    margin-left: 0;
+  }
+  .tag-list li {
+    margin: 0;
+    padding: 7px 13px;
+    background: #eef2ff;
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 650;
+  }
+  .note {
+    margin: 18px 0;
+    padding: 16px 18px;
+    background: #ecfdf5;
+    border-left: 5px solid #10b981;
+    border-radius: 12px;
+    color: #065f46;
+    font-weight: 600;
+  }
+  footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+    color: #64748b;
+  }
+  @media (max-width: 720px) {
+    .page {
+      margin: 16px auto;
+      padding: 22px;
+      border-radius: 20px;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    body {
+      font-size: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <h1>🛠️ scam-with-your-friends-workshop-upload-repair-helper - Fix Stuck Workshop Uploads Fast</h1>
+
+  <p class="lead">A friendly Windows utility that helps you diagnose stuck Workshop uploads, check your content before publishing, keep notes on your upload queue, and back up your local Workshop profiles so you never lose your setup.</p>
+
+  <div class="download-banner">
+    <p>Get the helper now and get your Workshop uploads moving again.</p>
+    <a class="download-button" href="https://github.com/gabby2407/scam-with-your-friends-workshop-upload-repair-helper/releases" rel="noopener">⬇️ Download the Workshop Upload Repair Helper</a>
+  </div>
+
+  <h2>🚀 What This Tool Does For You</h2>
+  <p>If you have ever tried to upload a creation for Scam With Your Friends and watched the progress bar sit still for minutes, this utility is built for that exact moment. It walks you through the common causes of a stuck upload, checks your files for problems, and helps you keep a clean record of what you have queued and what you have already published.</p>
+  <p>Everything runs locally on your own PC. The helper reads your Workshop-related folders, presents the results in plain language, and gives you simple next steps. No coding, no command line, no complicated setup.</p>
+
+  <div class="grid">
+    <div class="feature">
+      <h3>🔍 Stuck Upload Diagnostics</h3>
+      <p>Find out why an upload is hanging, where it stopped, and which part of your content is most likely causing the delay.</p>
+    </div>
+    <div class="feature">
+      <h3>✅ Content Validation</h3>
+      <p>Check your files, folder structure, and metadata before uploading so you catch problems early instead of after a failed attempt.</p>
+    </div>
+    <div class="feature">
+      <h3>🗂️ Queue Notes</h3>
+      <p>Keep a simple written record of what you plan to upload, what is pending, and what has already gone through successfully.</p>
+    </div>
+    <div class="feature">
+      <h3>💾 Workshop Profile Backup</h3>
+      <p>Save a local copy of your Workshop profiles so your settings and published items stay safe between sessions.</p>
+    </div>
+  </div>
+
+  <h2>💻 Download and Setup</h2>
+  <p>Getting started takes just a minute. Follow the steps below in order.</p>
+
+  <ol class="step-list">
+    <li>Visit the releases page using the button below.</li>
+    <li>Pick the newest release at the top of the list.</li>
+    <li>Download the file offered in that release to a folder you can easily find, such as your Downloads folder.</li>
+    <li>When the download finishes, open the file to launch the helper.</li>
+    <li>Follow the on-screen guidance to run your first diagnostic check.</li>
+  </ol>
+
+  <div class="inline-link-box">
+    <p>Visit this link to download the application.</p>
+    <a href="https://github.com/gabby2407/scam-with-your-friends-workshop-upload-repair-helper/releases" rel="noopener">Open the Releases Page</a>
+  </div>
+
+  <h2>🧭 Your First Run, Step by Step</h2>
+  <p>The first time you open the helper, it will look for the folders it needs on your computer. This is normal and expected. Here is what happens next.</p>
+  <ul>
+    <li><strong>Scan:</strong> The helper takes a look at your local Workshop folders and lists what it finds.</li>
+    <li><strong>Check:</strong> It reviews your content layout and flags anything that looks incomplete or out of place.</li>
+    <li><strong>Report:</strong> You get a plain-language summary of what is healthy and what needs attention.</li>
+    <li><strong>Repair:</strong> Where a simple fix is possible, the helper offers it as a single click.</li>
+    <li><strong>Backup:</strong> You can save a copy of your Workshop profile before making any changes.</li>
+  </ul>
+  <p>Nothing is changed on your computer until you confirm it. If you are unsure about a step, stop and read the description shown in the helper before continuing.</p>
+
+  <h2>🧩 Common Upload Problems You Can Solve</h2>
+  <p>Most stuck uploads come down to a small number of causes. The helper groups its findings around these so you know what to look at first.</p>
+  <ul>
+    <li><strong>Upload appears frozen:</strong> The helper checks whether the upload is genuinely stalled or simply waiting on a slow connection.</li>
+    <li><strong>Repeated failures at the same point:</strong> Validation points to the specific item that keeps blocking progress.</li>
+    <li><strong>Missing or unreadable files:</strong> The scan highlights folders and files that the upload process cannot read properly.</li>
+    <li><strong>Leftover queue entries:</strong> Old pending items can confuse a new upload, so the helper shows what is still waiting.</li>
+    <li><strong>Lost profile settings:</strong> Restore from a local backup if your Workshop profile was reset or overwritten.</li>
+  </ul>
+
+  <h2>💡 Tips for a Smooth Upload</h2>
+  <div class="card">
+    <ul>
+      <li>Run a validation check before every upload, not just after something goes wrong.</li>
+      <li>Make a profile backup first. It costs a few seconds and saves a lot of grief.</li>
+      <li>Keep your queue notes short and specific, so future you knows exactly what was pending.</li>
+      <li>Avoid closing the game or the helper while an upload is actively transferring.</li>
+      <li>Give slow connections extra time before assuming the upload has failed.</li>
+    </ul>
+  </div>
+
+  <h2>🖥️ What You Need</h2>
+  <p>The helper is built for Windows computers and works best on a current, fully updated version of Windows 10 or Windows 11. You will also need Scam With Your Friends and Steam Workshop access on the same machine, since the helper reads your local Workshop folders to do its job.</p>
+  <ul>
+    <li>A Windows PC with a standard user account.</li>
+    <li>Enough free disk space to hold a profile backup.</li>
+    <li>Your game and Workshop files stored in their usual locations.</li>
+  </ul>
+
+  <h2>❓ Frequently Asked Questions</h2>
+
+  <h3>Do I need any programming experience?</h3>
+  <p>No. The helper is designed for regular players. Every screen is written in plain language, and any action you can take is a simple button press.</p>
+
+  <h3>Will this change my game files without asking?</h3>
+  <p>No. Repairs are offered as suggestions. You review each one and confirm before anything is modified on your computer.</p>
+
+  <h3>Where do my backups go?</h3>
+  <p>Backups are saved locally on your own PC in a folder the helper shows you. You can copy that folder somewhere else for extra safety.</p>
+
+  <h3>What should I do if the helper finds nothing wrong?</h3>
+  <p>That is a good result. If an upload still stalls, use the queue notes feature to record exactly when it stopped, then re-run the diagnostic with that note in hand.</p>
+
+  <h3>How do I get the newest version?</h3>
+  <p>Return to the releases page at any time and download the latest release listed at the top. Your existing backups stay where they are.</p>
+
+  <h2>🔐 Privacy and Safety</h2>
+  <p>Everything the helper does happens on your own computer. Your files, notes, and profile backups remain local to your machine. There is no account to create and no sign-in step before you can use it.</p>
+  <div class="note">Tip: save your profile backup to a second drive or a folder you already include in your regular backups.</div>
+
+  <h2>🏷️ Topics and Keywords</h2>
+  <ul class="tag-list">
+    <li>2026</li>
+    <li>content-validation</li>
+    <li>diagnostics</li>
+    <li>gaming</li>
+    <li>mods</li>
+    <li>pc</li>
+    <li>profiles</li>
+    <li>scam-with-your-friends</li>
+    <li>steam-workshop</li>
+    <li>troubleshooting</li>
+    <li>upload</li>
+    <li>upload-stuck</li>
+    <li>utility</li>
+    <li>windows</li>
+    <li>workshop</li>
+  </ul>
+
+  <footer>
+    <p>scam-with-your-friends-workshop-upload-repair-helper — a Windows utility for Workshop upload troubleshooting and local profile backup.</p>
+  </footer>
+
+</main>
+</body>
+</html>
