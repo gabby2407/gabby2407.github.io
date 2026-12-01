@@ -1,57 +1,92 @@
 import type { DesignSystem, Page, SlideMeta } from '@open-slide/core';
 import { useSlidePageNumber } from '@open-slide/core';
 import type { ReactNode } from 'react';
+import bgWhite from '../../backgrounds/page white.svg';
+import bgCover from '../../backgrounds/face.svg';
+import bgClosing from '../../backgrounds/last page 1.svg';
+import montserrat from './assets/montserrat-variable.ttf';
+import qrTelegram from './assets/qr-telegram.svg';
+import qrThanks from './assets/qr-thanks.svg';
+
+// Register the local font once, including after hot reloads.
+const FONT_STYLE_ID = 'osd-font-corporate-eval';
+if (typeof document !== 'undefined') {
+  let style = document.getElementById(FONT_STYLE_ID);
+  if (!style) {
+    style = document.createElement('style');
+    style.id = FONT_STYLE_ID;
+    document.head.appendChild(style);
+  }
+  style.textContent = `@font-face { font-family: 'Eval Montserrat'; src: url('${montserrat}') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }`;
+}
 
 export const design: DesignSystem = {
-  palette: { bg: '#f6f5ef', text: '#172420', accent: '#1a7454' },
-  fonts: { display: 'Arial, sans-serif', body: 'Arial, sans-serif' },
-  typeScale: { hero: 158, body: 46 },
+  palette: { bg: '#ffffff', text: '#000000', accent: '#00b0ff' },
+  fonts: { display: '"Eval Montserrat", Arial, sans-serif', body: '"Eval Montserrat", Arial, sans-serif' },
+  typeScale: { hero: 128, body: 48 },
   radius: 0,
 };
 
 const styles = `
-.eval-page { width: 100%; height: 100%; box-sizing: border-box; position: relative; font-family: var(--osd-font-body); color: var(--osd-text); --ink: var(--osd-text); --muted: #586960; --accent: var(--osd-accent); --paper: var(--osd-bg); }
-.eval-page h2, .eval-page p, .eval-page dl, .eval-page ul, .eval-page ol { padding-top: 0; }
-.eval-page h2 { margin-top: 0; }
-.eval-page .page-number { position: absolute; right: 80px; bottom: 40px; font-size: 30px; color: var(--muted); }
-.eval-page.cover .page-number, .eval-page.divider .page-number, .eval-page.closing .page-number { color: #c9dfd3; }
-.eval-page { background: var(--paper); padding: 109.714px 130.286px 82.286px; font-size: 46.286px; line-height: 1.4; }
-.eval-page h2 { color: var(--ink); font: 700 82.286px/1.12 Arial, sans-serif; letter-spacing: -2.914px; margin: 0 0 58.286px; }
-.eval-page p { margin: 0 0 42.857px; }
-
-.eval-page .lead { font-size: 56.571px; line-height: 1.4; }
-.eval-page .takeaway { color: var(--accent); font-size: 51.429px; font-weight: 700; margin-top: 60.000px; }
-.eval-page .small { color: var(--muted); font-size: 32.571px; margin-top: 51.429px; }
-.eval-page ul, .eval-page ol { padding-left: 51.429px; margin: 0; }
+.eval-page {
+  width: 100%; height: 100%; box-sizing: border-box; position: relative;
+  padding: 64px 166px 80px 64px;
+  font-family: var(--osd-font-body); font-size: var(--osd-size-body); line-height: 1.4;
+  background: var(--osd-bg); color: var(--osd-text);
+  --muted: #656565; --line: #d5d5d5; --highlight: #0079ad;
+}
+.eval-page .theme-background { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.eval-page > :not(.theme-background):not(style) { position: relative; }
+.eval-page h2 {
+  color: inherit; font-family: var(--osd-font-display); font-size: 96px;
+  font-weight: 700; line-height: 1.1; letter-spacing: -2.6px; margin: 0 0 48px;
+}
+.eval-page p { margin: 0 0 32px; }
+.eval-page .lead { font-size: 56px; line-height: 1.35; }
+.eval-page .takeaway { color: var(--highlight); font-size: 52px; font-weight: 700; line-height: 1.3; margin-top: 40px; }
+.eval-page .small { color: var(--muted); font-size: 48px; margin-top: 40px; }
+.eval-page ul, .eval-page ol { padding-left: 56px; margin: 0; }
 .eval-page ul { list-style-type: disc; }
 .eval-page ol { list-style-type: decimal; }
-.eval-page .spaced li { margin-bottom: 37.714px; }
-
-.eval-page .formula { font-size: 66.857px; font-weight: 700; color: var(--accent); margin: 77.143px 0 51.429px; }
-.eval-page .eyebrow { font-size: 37.714px; color: #bfd8ca; margin-bottom: 82.286px; }
-.eval-page.cover, .eval-page.divider, .eval-page.closing { background: #173d30; color: #f6f5ef; }
-.eval-page.cover h2 { font-size: 157.714px; line-height: .98; color: #f6f5ef; letter-spacing: -6.857px; margin-bottom: 60.000px; }
-.eval-page.cover .subtitle { font-size: 51.429px; color: #c9dfd3; }
-.eval-page.divider h2 { color: #f6f5ef; font-size: 92.571px; margin-top: 128.571px; }
-.eval-page.divider p { color: #c9dfd3; margin-top: 75.429px; }
-.eval-page.closing h2 { color: #f6f5ef; font-size: 99.429px; margin-top: 42.857px; }
-.eval-page.closing .lead { color: #c2e5cc; margin-top: 68.571px; }
-
+.eval-page li { padding-left: 8px; }
+.eval-page li::marker { color: var(--highlight); }
+.eval-page .spaced li { margin-bottom: 28px; }
+.eval-page .formula { font-size: 72px; line-height: 1.2; font-weight: 700; color: var(--highlight); margin: 48px 0 40px; }
+.eval-page .eyebrow { font-size: 36px; line-height: 1.4; font-weight: 500; text-transform: none; letter-spacing: 0; margin-bottom: 72px; }
+.eval-page.cover, .eval-page.divider, .eval-page.closing { background: #000; color: #fff; --highlight: #00b0ff; --muted: #d5d5d5; }
+.eval-page.cover h2 { font-size: var(--osd-size-hero); line-height: 1.04; letter-spacing: -3px; margin-bottom: 48px; max-width: 1300px; }
+.eval-page.cover .subtitle { font-size: 56px; max-width: 1150px; line-height: 1.3; }
+.eval-page.cover .speaker { margin-top: 100px; font-size: 48px; line-height: 1.35; }
+.eval-page.cover .speaker strong { display: block; font-weight: 700; }
+.eval-page.divider h2 { max-width: 1260px; margin-top: 290px; }
+.eval-page.divider p { max-width: 1180px; font-size: 48px; margin-top: 48px; }
 .eval-page dl { margin: 0; }
-.eval-page dl > div { display: grid; grid-template-columns: 565.714px 1fr; gap: 42.857px; padding: 29.143px 0; border-top: 1.714px solid #cbd5cc; }
-.eval-page dt { color: var(--accent); font-weight: 700; }
+.eval-page dl > div { display: grid; grid-template-columns: 550px 1fr; gap: 48px; padding: 24px 0; border-top: 2px solid var(--line); }
+.eval-page dt { color: var(--highlight); font-weight: 700; }
 .eval-page dd { margin: 0; }
-.eval-page .levels { font-size: 42.857px; }
-.eval-page .compact { font-size: 42.857px; }
-.eval-page .compact > div { grid-template-columns: 514.286px 1fr; padding: 27.429px 0; }
-.eval-page table { width: 100%; border-collapse: collapse; font-size: 39.429px; line-height: 1.35; margin: 0; }
-.eval-page th, .eval-page td { padding: 25.714px 20.571px 25.714px 0; border-bottom: 1.714px solid #cbd5cc; text-align: left; }
-.eval-page th { color: var(--accent); font-weight: 700; }
-.eval-page .metrics { font-size: 42.857px; margin-top: 60.000px; }
-.eval-page .metrics th { width: 411.429px; }
-.eval-page .example { font-size: 63.429px; color: var(--accent); margin-bottom: 60.000px; }
-.eval-page .hero-number { font-size: 145.714px; line-height: 1; font-weight: 700; color: var(--accent); letter-spacing: -6.857px; margin: 65.143px 0 51.429px; }
-
+.eval-page .levels, .eval-page .compact { font-size: 48px; }
+.eval-page .compact > div { grid-template-columns: 520px 1fr; }
+.eval-page table { width: 100%; border-collapse: collapse; font-size: 48px; line-height: 1.35; margin: 0; }
+.eval-page th, .eval-page td { padding: 24px 28px 24px 0; border-bottom: 2px solid var(--line); text-align: left; vertical-align: top; }
+.eval-page th { color: var(--highlight); font-weight: 700; }
+.eval-page .audience-table { line-height: 1.25; }
+.eval-page .audience-table th, .eval-page .audience-table td { padding-top: 8px; padding-bottom: 8px; }
+.eval-page .metrics { margin-top: 40px; }
+.eval-page .metrics th { width: 460px; }
+.eval-page .example { font-size: 64px; line-height: 1.3; color: var(--highlight); margin-bottom: 40px; }
+.eval-page .hero-number { font-size: 152px; line-height: 1; font-weight: 700; color: var(--highlight); letter-spacing: -5px; margin: 40px 0 32px; }
+.eval-page .page-number { position: absolute !important; left: 1812.25px; top: 43.68px; width: 78.2px; height: 78.2px; display: flex; align-items: center; justify-content: center; font-size: 36px; line-height: 1; font-weight: 500; color: #838383; }
+.eval-page.cover .page-number, .eval-page.divider .page-number, .eval-page.closing .page-number { display: none; }
+.eval-page.closing h2 { font-size: 112px; max-width: 1170px; margin: 0; }
+.eval-page.closing .closing-speaker { position: absolute; left: 64px; top: 258px; font-size: 48px; line-height: 1.4; }
+.eval-page.closing .closing-speaker strong { font-weight: 700; }
+.eval-page.closing .qr-link { position: absolute; display: block; color: white; text-decoration: none; }
+.eval-page.closing .qr-link img { display: block; width: 100%; height: 100%; }
+.eval-page.closing .telegram-qr { left: 64px; top: 552px; width: 380px; height: 380px; }
+.eval-page.closing .thanks-qr { left: 1340px; top: 64px; width: 480px; height: 480px; }
+.eval-page.closing .telegram-label { position: absolute; left: 492px; top: 700px; font-size: 48px; line-height: 1.45; }
+.eval-page.closing .thanks-label { position: absolute; left: 1260px; top: 576px; width: 640px; text-align: center; font-size: 48px; font-weight: 700; }
+.eval-page.closing .qr-label-accent { color: #00b0ff; }
 `;
 
 function Slide({ children, variant = '', sourceId }: { children: ReactNode; variant?: string; sourceId: string }) {
@@ -59,8 +94,9 @@ function Slide({ children, variant = '', sourceId }: { children: ReactNode; vari
   return (
     <section className={`eval-page ${variant}`} data-source-id={sourceId}>
       <style>{styles}</style>
+      <img className="theme-background" src={variant === 'closing' ? bgClosing : variant ? bgCover : bgWhite} alt="" aria-hidden="true" />
       {children}
-      <span className="page-number">{String(current).padStart(2, '0')} / {total}</span>
+      <span className="page-number" aria-label={`Слайд ${current} из ${total}`}>{current}</span>
     </section>
   );
 }
@@ -70,6 +106,7 @@ const Cover: Page = () => (
     <p className="eyebrow">Кодовые агенты в разработке</p>
     <h2>Корпоративный<br />эвал</h2>
     <p className="subtitle">Зачем он нужен и с чего начать</p>
+    <p className="speaker"><strong>Иван Поддубный</strong>CTO Вебпрактик</p>
   </Slide>
 );
 
@@ -125,7 +162,7 @@ const Transfer: Page = () => (
 const Who: Page = () => (
   <Slide sourceId="who">
     <h2>Где свой eval полезнее</h2>
-    <table>
+    <table className="audience-table">
     <thead><tr><th>Контекст</th><th>С чего начать</th></tr></thead>
     <tbody>
     <tr><td>Короткий типовой проект</td><td>Общие наборы и выборочные проверки</td></tr>
@@ -260,9 +297,16 @@ const Pilot: Page = () => (
 
 const Closing: Page = () => (
   <Slide sourceId="closing" variant="closing">
-    <h2>Какие задачи вы готовы<br />отдать агенту завтра?</h2>
-    <p className="lead">Из них и начнётся ваш eval.</p>
-    <p>Его польза видна в решениях:<br />что делегировать и что улучшать дальше.</p>
+    <h2>Спасибо!</h2>
+    <p className="closing-speaker"><strong>Иван Поддубный</strong><br />CTO Вебпрактик</p>
+    <a className="qr-link telegram-qr" href="https://t.me/techlead_stream" target="_blank" rel="noreferrer" aria-label="Telegram-канал techlead_stream">
+      <img src={qrTelegram} alt="QR-код Telegram-канала techlead_stream" />
+    </a>
+    <p className="telegram-label">Мой Telegram<br /><strong className="qr-label-accent">@techlead_stream</strong></p>
+    <a className="qr-link thanks-qr" href="https://t.me/tlconf_bot?start=vote11230516" target="_blank" rel="noreferrer" aria-label="Сказать спасибо за доклад">
+      <img src={qrThanks} alt="QR-код с красным сердечком: сказать спасибо за доклад" />
+    </a>
+    <p className="thanks-label">Сказать спасибо</p>
   </Slide>
 );
 
@@ -290,7 +334,7 @@ export const notes: (string | undefined)[] = [
   "Развитие практической части заметки. Храним результаты по каждой задаче, диалоги и изменения кода. Изменения на малом наборе рассматриваем поштучно. Повторные прогоны помогают увидеть нестабильность, но сами по себе не исправляют смещённый набор задач.",
   "Раздел Eval + Open Spec в исходнике был заготовкой без содержания. Этот слайд предлагает связь на уровне принципов и не утверждает ничего об API или возможностях конкретного инструмента OpenSpec. Избыточно подробная инструкция может превратить проверку проектирования в проверку следования спецификации.",
   "Предлагаемая тропа старта для второй основной цели из заметки. Не начинаем с отдельной платформы. Для пилота достаточно воспроизводимых запусков и сохранённых результатов. MLflow, упомянутый в исходнике как вопрос, можно рассмотреть позднее, когда понятны требования к хранению и сравнению прогонов.",
-  "Вернуть аудиторию к исходному вопросу. Собственный eval ценен настолько, насколько помогает принять конкретное решение о работе агента в условиях компании. Материал основан на заметке Obsidian 00 Inbox/Eval.md. Детали пилота и условный пример добавлены как предложения для обсуждения."
+  "Поблагодарить аудиторию. Слева QR-код Telegram-канала techlead_stream, справа QR-код голосования TeamLead Conf: https://t.me/tlconf_bot?start=vote11230516. Предложить оставить отзыв и задать вопросы."
 ];
 
 export default [
