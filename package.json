@@ -3,19 +3,27 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Корпоративный эвал: зачем он нужен",
-  "engines": { "node": ">=22" },
+  "description": "Корпоративный эвал: зачем он нужен и с чего начать",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "start": "shower serve --port 8080",
-    "dev": "shower serve --port 8080",
-    "serve": "shower serve --port 8080",
-    "bundle": "shower bundle --output dist",
-    "archive": "shower archive"
+    "start": "open-slide dev",
+    "dev": "open-slide dev",
+    "build": "open-slide build",
+    "preview": "open-slide preview",
+    "sync:skills": "open-slide sync:skills",
+    "typecheck": "tsc --noEmit"
   },
-  "files": ["index.html", "styles.css"],
   "dependencies": {
-    "@shower/core": "latest",
-    "@shower/ribbon": "latest"
+    "@open-slide/core": "2.6.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
   },
-  "devDependencies": { "@shower/cli": "latest" }
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5",
+    "typescript": "^5.9.3"
+  }
 }

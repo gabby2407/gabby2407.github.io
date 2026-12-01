@@ -2,3 +2,5 @@ node_modules/
 dist/
 slides.zip
 .DS_Store
+.codex/
+.superpowers/
